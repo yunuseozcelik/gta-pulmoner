@@ -91,3 +91,5 @@ body.tahta #ui{display:none}#tahta{position:fixed;inset:0;display:grid;grid-temp
 #tahta h1 b{color:var(--or)}#adu{font-size:15px}
 .gr b{white-space:nowrap}.gr div{font-size:.95em}@media(min-width:760px){.gr{width:min(1000px,100%)!important}}
 #test{background:#fffdf5;color:#2a2148;font-weight:700;padding:14px 16px;margin-top:12px;line-height:1.4}
+
+#tahta a{color:#fff;text-decoration:none;cursor:pointer}#tahta .q{display:block}#tahta .btn{display:inline-grid;place-items:center}
