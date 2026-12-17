@@ -5,7 +5,7 @@ FTR 371 Science Slam için hazırlanan, tarayıcıda çalışan 3D pulmoner reha
 - **Oyna:** https://yunuseozcelik.github.io/gta-pulmoner/
 - **Tahta ekranı (QR ve canlı skor tablosu):** https://yunuseozcelik.github.io/gta-pulmoner/#skor
 
-Oyuncu fizyoterapisttir. Örnek vaka Mehmet Bey için aerobik, kuvvet ve inspiratuar kas eğitimi reçetesini yazar, sonra uygular. Vaka kurgudur; oyun tıbbi tavsiye değildir.
+Oyuncu fizyoterapisttir. Örnek vaka Mehmet Bey için aerobik, kuvvet ve inspiratuar kas eğitimi reçetesini yazar, sonra uygular. Oyun Ankara'da, Ziya Gökalp Caddesi ve Kurtuluş Parkı'ndan esinlenen bir sahnede geçer; birebir harita değildir. Vaka kurgudur; oyun tıbbi tavsiye değildir.
 
 ## Puanlama
 
