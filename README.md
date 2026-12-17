@@ -1,10 +1,22 @@
 # Grand Therapy Auto VI: The Rehab Heist
 
-FTR 371 Science Slam için hazırlanan, tarayıcıda çalışan 3D eğitim oyunu.
+FTR 371 Science Slam için hazırlanan, tarayıcıda çalışan 3D pulmoner rehabilitasyon oyunu.
 
-**Oyna:** https://yunuseozcelik.github.io/gta-pulmoner/
+- **Oyna:** https://yunuseozcelik.github.io/gta-pulmoner/
+- **Tahta ekranı (QR ve canlı skor tablosu):** https://yunuseozcelik.github.io/gta-pulmoner/#skor
 
-Oyuncu, pulmoner rehabilitasyonu tamamlayan Mehmet'e evdeki egzersiz planında yardım eder. Oyun sinyalleri yalnızca anlatım içindir, klinik ölçek değildir.
+Oyuncu fizyoterapisttir. Örnek vaka Mehmet Bey için aerobik, kuvvet ve inspiratuar kas eğitimi reçetesini yazar, sonra uygular. Vaka kurgudur; oyun tıbbi tavsiye değildir.
 
-- Yayınlanan oyun: depo kökü (GitHub Pages, `main` dalı, `/ (root)`)
-- Kaynak kod: `kaynak/` klasörü (three.js, Vite). Derlemek için `npm install` ve `npx vite build`
+## Puanlama
+
+Doğru cevap 10, beceri görevi (yürüyüş, mutfak, nefes ritmi, kuvvet seti) en çok 20 puan. Toplam 300. Eşitlikte süresi kısa olan öndedir.
+
+## Skor tablosu
+
+Sunucu yok. Ad, puan ve süre, herkese açık iki ücretsiz MQTT noktasına (broker.emqx.io, broker.hivemq.com) yazılır. Garantili bir kayıt değildir; gerçek ad yerine takma ad kullanılabilir.
+
+## Dosyalar
+
+- Yayınlanan oyun: depo kökü (GitHub Pages, `main`, `/ (root)`)
+- Kaynak kod: `kaynak/` (three.js, Vite). `npm install`, `npx vite build`
+- Klinik içerik ve kaynaklar: `kaynak/src/klinik.js`

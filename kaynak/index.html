@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Grand Therapy Auto VI: The Rehab Heist</title>
-<meta name="claude:search" content="Telefonda ve akıllı tahtada oynanan 3D eğitim oyunu. Oyuncu, pulmoner rehabilitasyonu bitiren 58 yaşındaki Mehmet'i Vice City sahilinde yürütür, nefesini trafik ışığı renkleriyle yönetir, bozulan günlük planı uyarlar ve egzersiz günlüğünü doldurur. Gün batımı, palmiyeler ve neon otellerle açık dünya oyunu görünümünde; FTR 371 Science Slam için yapıldı.">
+<meta name="claude:search" content="Telefonda ve akıllı tahtada oynanan 3D eğitim oyunu. Oyuncu fizyoterapisttir: KOAH'lı örnek vaka Mehmet Bey için aerobik, kuvvet ve solunum kası reçetesi yazar, hedef kalp hızını hesaplar, sonra bu reçeteyi Vice City sahilinde uygular. Gün batımı, palmiyeler ve neon otellerle açık dünya oyunu görünümünde; FTR 371 Science Slam için yapıldı.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#1a1038">
 <link rel="stylesheet" href="./style.css">
@@ -17,11 +17,12 @@
   <section id="title">
     <div class="tt">
       <p class="kick">FTR 371 Science Slam</p>
-      <h1>Grand<br>Therapy<br><b>Auto VI</b></h1>
+      <h1>Grand<br> Therapy<br> <b>Auto VI</b></h1>
       <p class="sub1">Hastanede egzersiz yaptım… Peki ya evde?</p>
-      <div class="row"><button id="play" class="btn big" disabled><span id="pl">Yükleniyor</span></button><button id="showqr" class="btn ghost"><span>QR kod</span></button></div>
+      <div id="adw"><label for="ad">Adın</label><input id="ad" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Skor tablosunda görünecek"><p id="adu" hidden>Önce adını yaz. Takma ad da olur.</p></div>
+      <div class="row"><button id="play" class="btn big" disabled><span id="pl">Yükleniyor</span></button><button id="showtab" class="btn ghost"><span>Skor tablosu</span></button><button id="showqr" class="btn ghost"><span>QR kod</span></button></div>
       <div id="load"><i></i></div>
-      <p class="fine">Yaklaşık 4 dakika. Oyun sinyalleri yalnızca anlatım içindir, klinik ölçek değildir.</p>
+      <p class="fine">Yaklaşık 7 dakika. Doğru cevap 10, beceri görevi en çok 20 puan; toplam 300. Adın ve skorun herkese açık tabloda görünür.</p>
     </div>
     <div id="qrbox"><div id="qr"></div><p>Telefonundan oyna</p></div>
   </section>
@@ -30,6 +31,7 @@
     <div id="mapw"><canvas id="map" width="240" height="240"></canvas><svg id="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="55"/><circle id="rg" cx="60" cy="60" r="55" pathLength="100"/></svg><span id="bl">Nefes</span></div>
     <div id="tr"><b id="clk">08:00</b><span id="sc">0</span><div id="obj"></div></div>
   </div>
+  <b id="arti"></b>
   <div id="light" hidden><i></i><i></i><i></i><span></span></div>
   <div id="sys"><button id="snd" aria-label="Ses"></button><button id="qual" aria-label="Grafik kalitesi"></button><button id="full" aria-label="Tam ekran"></button></div>
 
@@ -45,8 +47,10 @@
 
   <section id="sheet" hidden></section>
   <section id="phone" hidden></section>
+  <section id="file" hidden></section>
   <div id="banner"><p></p><h2></h2><span></span></div>
   <section id="end" hidden></section>
+  <section id="board" hidden><div><div></div><button class="btn"><span>Kapat</span></button></div></section>
   <section id="qrfull" hidden><div></div><p></p><button class="btn"><span>Kapat</span></button></section>
 </div>
 <script type="module" src="/src/main.js"></script>
