@@ -13,7 +13,7 @@ Doğru cevap 10, beceri görevi (yürüyüş, mutfak, nefes ritmi, kuvvet seti) 
 
 ## Skor tablosu
 
-Sunucu yok. Ad, puan ve süre, herkese açık iki ücretsiz MQTT noktasına (broker.emqx.io, broker.hivemq.com) yazılır. Garantili bir kayıt değildir; gerçek ad yerine takma ad kullanılabilir.
+Sunucu yok. Ad, puan ve süre, herkese açık ücretsiz noktalara (mqtt.eclipseprojects.io, broker.emqx.io, broker.hivemq.com, ntfy.sh) yazılır. Garantili bir kayıt değildir; gerçek ad yerine takma ad kullanılabilir.
 
 ## Dosyalar
 
