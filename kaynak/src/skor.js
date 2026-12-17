@@ -1,7 +1,7 @@
 // Canlı skor tablosu. Sunucumuz yok: skorlar ücretsiz açık MQTT noktalarına "kalıcı mesaj" olarak, yedek olarak da ntfy.sh'a (düz HTTPS, 12 saat saklar) bırakılır.
 import qrcode from 'qrcode-generator';
-export const TOPLAM = 300;
-const KANAL = 'gtapulmoner-7c41e9/' + (/localhost|127\.0/.test(location.hostname) || location.search.includes('deneme') ? 'deneme' : 'v1') + '/';
+export const TOPLAM = 200;
+const KANAL = 'gtapulmoner-7c41e9/' + (/localhost|127\.0/.test(location.hostname) || location.search.includes('deneme') ? 'deneme2' : 'v2') + '/';
 const YAYIN = __DEV__ && location.search.includes('yerel') ? ['ws://127.0.0.1:9001/mqtt', 'ws://127.0.0.1:9002/mqtt'] : ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const YEDEK = __DEV__ ? null : 'https://ntfy.sh/' + KANAL.replace(/\//g, '-').slice(0, -1);
 const DENEME = location.search.includes('deneme');

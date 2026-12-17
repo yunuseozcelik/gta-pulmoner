@@ -9,7 +9,7 @@ Oyuncu fizyoterapisttir. Örnek vaka Mehmet Bey için aerobik, kuvvet ve inspira
 
 ## Puanlama
 
-Doğru cevap 10, beceri görevi (yürüyüş, mutfak, nefes ritmi, kuvvet seti) en çok 20 puan. Toplam 300. Eşitlikte süresi kısa olan öndedir.
+Doğru cevap 10, beceri görevi (yürüyüş, nefes ritmi, kuvvet seti) en çok 20 puan. Toplam 200. Eşitlikte süresi kısa olan öndedir.
 
 ## Skor tablosu
 

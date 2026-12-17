@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Batch, BOX, CYL, SPH, canvasTex, geo, grayTex, heightField, mat4, normalTex, pick, rnd, rr } from './kit.js';
 
-export const ROUTE = [[-7.2, 18], [-7.2, 9], [-7.1, 2.2], [-4, .3], [5, 0], [9, -3], [9.4, -14], [9.2, -28], [9.4, -42], [9.2, -56]].map(p => new THREE.Vector3(p[0], 0, p[1]));
+export const ROUTE = [[-7.2, 12], [-7.2, 7], [-7.1, 2.2], [-4, .3], [5, 0], [9, -3], [9.4, -12], [9.2, -22], [9.2, -32]].map(p => new THREE.Vector3(p[0], 0, p[1]));
 export const FINISH = ROUTE[ROUTE.length - 1];
 const CROSS = [-62, 0, 62];
 
@@ -206,18 +206,25 @@ export class World {
     for (let z = -140; z < 100; z += 14) { for (const s of [1, -1]) { const x = s > 0 ? 5.7 : -5.55, zz = z + (s > 0 ? 0 : 7); if (CROSS.some(c => Math.abs(zz - c) < 5)) continue; Me.cyl('#2d6f74', x, 2.5, zz, .06, 5, 10); Me.cyl('#2d6f74', x, .4, zz, .13, .8, 10); Me.box('#2d6f74', x - s * .6, 5, zz, 1.3, .07, .07); L.sph('#ffe2b0', x - s * 1.2, 4.82, zz, .2, 12); Me.cyl('#2d6f74', x - s * 1.2, 5.0, zz, .17, .12, 12); this.lamps.push([x - s * 1.2, 4.8, zz]); } }
     this.benches = []; for (let z = -84; z < 60; z += 14) if (Math.abs(z) > 4) { const x = 12.2; for (let i = 0; i < 4; i++) K.box(i % 2 ? '#ff6f8f' : '#ffb0a0', x - .28 + i * .16, .6, z, .13, .05, 1.8); for (let i = 0; i < 3; i++) K.box(i % 2 ? '#ff6f8f' : '#ffb0a0', x + .36, .8 + i * .17, z, .05, .13, 1.8); for (const s of [-1, 1]) { Me.box('#e8ecef', x, .37, z + s * .75, .62, .42, .06); Me.box('#e8ecef', x + .33, .85, z + s * .75, .05, .6, .06); } this.benches.push(new THREE.Vector3(x - .2, 0, z)); this.colliders.push([x - .4, x + .5, z - .95, z + .95]); }
     // bitiş kapısı
-    const f = FINISH.z - 2.6; for (const s of [-1, 1]) { S.box('#ff9fb0', 9 + s * 3.6, 2.1, f, .7, 4.2, .7); K.box('#fff6ee', 9 + s * 3.6, 4.3, f, .95, .22, .95); N.box('#3fe0d0', 9 + s * 3.6, 2.1, f + .37, .06, 3.6, .04); this.colliders.push([9 + s * 3.6 - .4, 9 + s * 3.6 + .4, f - .4, f + .4]); } K.box('#fff6ee', 9, 4.85, f, 8.4, .9, .5); N.box('#ff4f8b', 9, 5.34, f + .2, 8.4, .06, .06); N.box('#ff4f8b', 9, 4.38, f + .2, 8.4, .06, .06); const s = neonSign('Kordon Parkı', '#ff4f8b', { h: 1.15 }); s.position.set(9, 4.88, f + .28); this.g.add(s); this.signs.push(s);
+    const f = FINISH.z - 2.6; for (const s of [-1, 1]) { S.box('#ff9fb0', 9 + s * 3.6, 2.1, f, .7, 4.2, .7); K.box('#fff6ee', 9 + s * 3.6, 4.3, f, .95, .22, .95); N.box('#3fe0d0', 9 + s * 3.6, 2.1, f + .37, .06, 3.6, .04); this.colliders.push([9 + s * 3.6 - .4, 9 + s * 3.6 + .4, f - .4, f + .4]); } K.box('#fff6ee', 9, 4.85, f, 8.4, .9, .5); N.box('#ff4f8b', 9, 5.34, f + .2, 8.4, .06, .06); N.box('#ff4f8b', 9, 4.38, f + .2, 8.4, .06, .06); const s = neonSign('Kurtuluş Parkı', '#ff4f8b', { h: 1.12 }); s.position.set(9, 4.88, f + .28); this.g.add(s); this.signs.push(s);
     // trafik lambası (büyük, güvenlik görevi için)
     const T = this.light = new THREE.Group(); T.position.set(11.6, 0, -6); const dm = new THREE.MeshStandardMaterial({ color: '#20222c', roughness: .4, metalness: .4 }), bx = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.7, .7), dm); bx.position.y = 3.6; bx.castShadow = true; T.add(bx); const po = new THREE.Mesh(CYL(12), dm); po.scale.set(.1, 2.4, .1); po.position.y = 1.2; po.castShadow = true; T.add(po); this.bulbs = ['#ff2b3d', '#ffc21f', '#2bf28a'].map((c, i) => { const m = new THREE.MeshBasicMaterial({ color: c }), b = new THREE.Mesh(new THREE.SphereGeometry(.33, 20, 12, 0, 6.3, 0, 1.57).rotateX(Math.PI / 2), m); b.position.set(0, 4.42 - i * .82, .33); b.scale.z = .45; T.add(b); const v = new THREE.Mesh(new THREE.CylinderGeometry(.38, .38, .45, 20, 1, true, Math.PI / 2 , Math.PI).rotateX(Math.PI / 2), dm); v.material.side = THREE.DoubleSide; v.position.set(0, 4.46 - i * .82, .55); T.add(v); return { m, c: new THREE.Color(c) }; }); T.rotation.y = -.25; this.g.add(T); this.colliders.push([11.3, 11.9, -6.3, -5.7]); this.setLight(2);
   }
   setLight(i, p = 1) { this.bulbs.forEach((b, k) => b.m.color.copy(b.c).multiplyScalar(k === i ? 1.9 * p : .07)); }
   plants() {
     const pm = wind(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, side: THREE.DoubleSide, envMapIntensity: .7 }), .22), pg = palmGeometry(this.Q?.lite), P = [];
-    for (let z = -146; z < 100; z += 9.5) { if (!CROSS.some(c => Math.abs(z - c) < 4)) P.push([6.3, z, .95]); P.push([14.6 + rr(-.3, .5), z + 4.5, 1.12]); if (!CROSS.some(c => Math.abs(z + 3 - c) < 5.5) && Math.abs(z + 3 - 18) > 5) P.push([-6.0, z + 3, 1]); }
+    const park = z => z < FINISH.z - 3.4 && z > -97;
+    for (let z = -146; z < 100; z += 9.5) { if (!park(z) && !CROSS.some(c => Math.abs(z - c) < 4)) P.push([6.3, z, .95]); if (!park(z + 4.5)) P.push([14.6 + rr(-.3, .5), z + 4.5, 1.12]); if (!CROSS.some(c => Math.abs(z + 3 - c) < 5.5) && Math.abs(z + 3 - 18) > 5) P.push([-6.0, z + 3, 1]); }
     for (let i = 0; i < 12; i++) P.push([rr(17, 30), rr(-110, 60), rr(1, 1.25)]); for (const z of [9, 27]) P.push([-12, z, .9]);
     const c = new THREE.Color(); for (const [x, z] of P) if (x < 15) this.colliders.push([x - .25, x + .25, z - .25, z + .25]); cells(this.g, pg, pm, P, (im, i, [x, z, s]) => { im.setMatrixAt(i, mat4(x, .05, z, 0, rnd() * 6.28, 0, s * rr(.92, 1.08), s * rr(.9, 1.2), s)); im.setColorAt(i, c.setHSL(.1, .15 + rnd() * .2, .85 + rnd() * .15)); }, true); this.palmM = pm;
     const bm = wind(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7, side: THREE.DoubleSide }), .12), bg = bushGeometry(), Q = [];
     for (let z = -146; z < 100; z += 1.05) { if (rnd() < .86) Q.push([13.75, z, rr(.8, 1.15)]); if (!CROSS.some(c => Math.abs(z - c) < 5) && !(z > 12 && z < 24)) if (rnd() < .55) Q.push([-9.1 + rr(-.1, .15), z, rr(.55, .8)]); } for (const s of [-1, 1]) for (let k = 0; k < 3; k++) Q.push([-9.1, 18 + s * (2 + k * .9), .9]);
+    // Kurtuluş Parkı: çim şeritleri ve yapraklı ağaçlar
+    const T = []; for (let z = FINISH.z - 4.5; z > -96; z -= 5.2) for (const x of [6.15, 12.1]) { if (CROSS.some(c => Math.abs(z - c) < 4.6) && x < 8) continue; const h = rr(2.7, 3.4), zz = z + rr(-.6, .6) - (x > 8 ? 2.2 : 0); this.B.smooth.cyl('#6b4a36', x, h / 2 + .1, zz, .15, h, 9); T.push([x, zz, rr(1.9, 2.5), h]); T.push([x + rr(-.7, .7), zz + rr(-.8, .8), rr(1.3, 1.8), h + .9]); this.colliders.push([x - .25, x + .25, zz - .25, zz + .25]); }
+    { const a = FINISH.z - 3.4, b = -96; for (const x of [6.15, 12.1]) { this.B.smooth.box('#5d9a48', x, .16, (a + b) / 2, 1.7, .07, a - b); for (const s of [-1, 1]) this.B.smooth.box('#efe4da', x + s * .9, .18, (a + b) / 2, .1, .12, a - b); } }
+    for (let z = FINISH.z - 6; z > -94; z -= 2.6) for (const x of [6.15, 12.1]) if (rnd() < .7) Q.push([x + rr(-.4, .4), z, rr(.35, .55)]);
+    cells(this.g, bg, bm, T, (im, i, [x, z, s, h]) => im.setMatrixAt(i, mat4(x, h, z, 0, rnd() * 6.28, 0, s)), true);
+    cells(this.g, bg, bm, T, (im, i, [x, z, s, h]) => im.setMatrixAt(i, mat4(x, h + .12 * s, z, Math.PI, rnd() * 6.28, 0, s * .97, s * .72, s * .97)), false);
     cells(this.g, bg, bm, Q, (im, i, [x, z, s]) => im.setMatrixAt(i, mat4(x, .12 + s * .1, z, 0, rnd() * 6.28, 0, s)), false); this.bushM = bm;
   }
   traffic() {
