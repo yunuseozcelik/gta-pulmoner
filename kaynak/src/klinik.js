@@ -17,11 +17,11 @@ export const IKE = { ad: 'İnspiratuar kas eğitimi', g: 1, rows: [
 // ilk seçenek doğru; ekranda karıştırılır
 export const SORU = {
   kh: { ad: 'Hedef kalp hızı', g: 0, b: 'Hedef kalp hızı kaç?', q: 'Karvonen yöntemiyle, kalp hızı rezervinin %60-80\'inde çalışacak.', o: ['116-128 atım/dk', '84-112 atım/dk', '97-130 atım/dk', '132-144 atım/dk'], w: 'Rezerv 140 − 80 = 60. 60 × 0,6 + 80 = 116; 60 × 0,8 + 80 = 128. KOAH\'ta solunum sınırlaması ve ilaçlar kalp hızını yanıltabilir: <b>Borg ile birlikte</b> izle.' },
-  nefes: { ad: 'Solunum tekniği', g: 1, b: 'Doğrarken nefesi daraldı', q: 'İlk hangi solunum tekniğini öğretirsin?', o: ['Büzük dudak: burundan 2 sn al, 4 sn ver', 'Hızlı ve derin üst göğüs solunumu', 'Nefesini tutup işi bitirme', 'Her KOAH\'lıya zorlu diyafragmatik solunum'], w: 'Ekspirasyon uzar, solunum hızı düşer, hava hapsi azalır. Diyafragmatik solunumun KOAH\'ta rutin kullanımı kanıtla desteklenmiyor.' },
+  nefes: { ad: 'Solunum tekniği', g: 1, b: 'Doğrarken nefesi daraldı', q: 'İlk hangi solunum tekniğini öğretirsin?', o: ['Pursed lip solunumu: burundan 2 sn al, 4 sn ver', 'Hızlı ve derin üst göğüs solunumu', 'Nefesini tutup işi bitirme', 'Her KOAH\'lıya zorlu diyafragmatik solunum'], w: 'Ekspirasyon uzar, solunum hızı düşer, hava hapsi azalır. Diyafragmatik solunumun KOAH\'ta rutin kullanımı kanıtla desteklenmiyor.' },
 };
 export const BELIRTI = [ // 0 yeşil, 1 sarı, 2 kırmızı
   ['12. dakika: KH 120, Borg 5, SpO₂ %93. Kısa cümle kurabiliyor.', 0, 'Üç değer de hedefte. Reçeteye uygun sürdür.'],
-  ['SpO₂ %86\'ya indi, Borg 7. Göğüs ağrısı yok.', 1, 'Durakla, otur, büzük dudakla toparlan. Hedef SpO₂ %88\'in üstü; tekrarlarsa ekibe bildir.'],
+  ['SpO₂ %86\'ya indi, Borg 7. Göğüs ağrısı yok.', 1, 'Durakla, otur, pursed lip ile toparlan. Hedef SpO₂ %88\'in üstü; tekrarlarsa ekibe bildir.'],
   ['Göğsünde baskı var, soğuk terliyor, ağrı sol koluna yayılıyor.', 2, 'Egzersizi bırak, 112\'yi ara.'],
   ['2 gündür nefes darlığı arttı, balgam çoğaldı ve koyulaştı.', 1, 'Alevlenme olabilir. Bugün egzersizi ertele, sağlık ekibini ara.'],
   ['Dudakları morardı, dinlenirken bile cümle kuramıyor, kafası karışık.', 2, 'Acil durum: bırak, 112\'yi ara.'],

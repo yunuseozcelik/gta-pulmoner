@@ -93,3 +93,6 @@ body.tahta #ui{display:none}#tahta{position:fixed;inset:0;display:grid;grid-temp
 #test{background:#fffdf5;color:#2a2148;font-weight:700;padding:14px 16px;margin-top:12px;line-height:1.4}
 
 #tahta a{color:#fff;text-decoration:none;cursor:pointer}#tahta .q{display:block}#tahta .btn{display:inline-grid;place-items:center}
+
+body.play #sys{flex-direction:column}
+@media(max-height:479px){body.play #sys{flex-direction:row}}
