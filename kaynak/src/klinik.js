@@ -3,11 +3,11 @@ export const VAKA = [
   ['Tanı', 'Stabil KOAH, FEV₁ %52 (GOLD 2)'], ['Dispne', 'mMRC 2, CAT 18'], ['6DYT', '360 m, SpO₂ %96 → %91'],
   ['KPET', 'İstirahat KH 80, tepe KH 140'], ['MIP', '50 cmH₂O (maksimal inspiratuar basınç)'], ['1 TM', 'Dambılla dirsek fleksiyonu 10 kg'],
 ];
-export const AEROBIK = { ad: 'Aerobik reçete', g: 0, rows: [
+export const AEROBIK = { ad: 'Aerobik program', g: 0, rows: [
   { l: 'Sıklık', o: ['Haftada 3-5 gün', 'Haftada 1 gün', 'Günde 3 kez'], w: 'Haftada 3-5 gün, en az 8 hafta. En az 2 seansın gözetimli olması önerilir.' },
   { l: 'Süre', o: ['20-60 dk', '5-10 dk', '90-120 dk'], w: 'Seans başına 20-60 dk. Tolere edemezse kısa bloklara bölünür.' },
   { l: 'Dispne hedefi', o: ['Borg 4-6', 'Borg 1-2', 'Borg 8-9'], w: 'Modifiye Borg 4-6, yaklaşık tepe iş yükünün %60\'ı ve üzeri.' }] };
-export const KUVVET = { ad: 'Kuvvet reçetesi', g: 2, rows: [
+export const KUVVET = { ad: 'Kuvvet programı', g: 2, rows: [
   { l: 'Yük', o: ['6-7 kg', '3 kg', '9-10 kg'], w: '1 TM 10 kg, %60-70\'i 6-7 kg.' },
   { l: 'Set ve tekrar', o: ['2-3 set, 8-12 tekrar', '1 set, 3 tekrar', '5 set, 30 tekrar'], w: '2-3 set, 8-12 tekrar; setler arası 2-3 dk dinlenme. 20-30 tekrar daha çok kas enduransını çalıştırır.' },
   { l: 'Sıklık', o: ['Haftada 2-3 gün', 'Her gün', 'Ayda 2 gün'], w: 'Haftada 2-3 gün, ardışık olmayan günlerde.' }] };
@@ -20,7 +20,7 @@ export const SORU = {
   nefes: { ad: 'Solunum tekniği', g: 1, b: 'Doğrarken nefesi daraldı', q: 'İlk hangi solunum tekniğini öğretirsin?', o: ['Pursed lip solunumu: burundan 2 sn al, 4 sn ver', 'Hızlı ve derin üst göğüs solunumu', 'Nefesini tutup işi bitirme', 'Her KOAH\'lıya zorlu diyafragmatik solunum'], w: 'Ekspirasyon uzar, solunum hızı düşer, hava hapsi azalır. Diyafragmatik solunumun KOAH\'ta rutin kullanımı kanıtla desteklenmiyor.' },
 };
 export const BELIRTI = [ // 0 yeşil, 1 sarı, 2 kırmızı
-  ['12. dakika: KH 120, Borg 5, SpO₂ %93. Kısa cümle kurabiliyor.', 0, 'Üç değer de hedefte. Reçeteye uygun sürdür.'],
+  ['12. dakika: KH 120, Borg 5, SpO₂ %93. Kısa cümle kurabiliyor.', 0, 'Üç değer de hedefte. Programa uygun sürdür.'],
   ['SpO₂ %86\'ya indi, Borg 7. Göğüs ağrısı yok.', 1, 'Durakla, otur, pursed lip ile toparlan. Hedef SpO₂ %88\'in üstü; tekrarlarsa ekibe bildir.'],
   ['Göğsünde baskı var, soğuk terliyor, ağrı sol koluna yayılıyor.', 2, 'Egzersizi bırak, 112\'yi ara.'],
   ['2 gündür nefes darlığı arttı, balgam çoğaldı ve koyulaştı.', 1, 'Alevlenme olabilir. Bugün egzersizi ertele, sağlık ekibini ara.'],
