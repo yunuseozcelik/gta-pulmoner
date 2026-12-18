@@ -96,3 +96,5 @@ body.tahta #ui{display:none}#tahta{position:fixed;inset:0;display:grid;grid-temp
 
 body.play #sys{flex-direction:column}
 @media(max-height:479px){body.play #sys{flex-direction:row}}
+
+#kap{position:absolute;top:12px;left:12px;z-index:6;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;background:rgba(21,12,48,.82);border:3px solid #fff;transform:skewX(-8deg);color:#fff;pointer-events:none}#kap[hidden]{display:none}#kap svg{width:50px;height:46px}#kap small{display:block;font:700 12px/1.1 B;opacity:.85}#kap b{display:block;font:italic 800 30px/1 BC}#kap #kr{transition:y .9s cubic-bezier(.2,1.4,.4,1)}#kap.up b{color:var(--teal)}#kap.dn b{color:#ff8a96}#kap.pop{animation:kapp .6s}@keyframes kapp{40%{transform:skewX(-8deg) scale(1.14)}}

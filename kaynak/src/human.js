@@ -160,14 +160,15 @@ export class Human {
       t.fL = -.02 + Math.max(0, S) * -.25 * s + Math.max(0, -S) * .42 * s; t.fR = -.02 + Math.max(0, -S) * -.25 * s + Math.max(0, S) * .42 * s;
       t.aLx = S * (.5 + run * .25) * s; t.aRx = -S * (.5 + run * .25) * s; t.eL = .35 + run * 1.05 + Math.max(0, -S) * .25; t.eR = .35 + run * 1.05 + Math.max(0, S) * .25;
       t.aLz = t.aRz = .3; t.hy = (Math.abs(C) * .035 - .03) * s; t.hrx = .03 + run * .09; t.cy = S * .13 * s; t.hrz = C * .02; t.nx -= .02 + run * .05; t.ny -= t.cy * .6; k = 22;
-      if (this.hold) { t.aLx = -.12; t.eL = .12; t.aLz = .5; } if (this.holdR) { t.aRx = -.3; t.eR = .1; t.aRz = 1.12; }
+      if (this.hold) { t.aLx = -.12; t.eL = .2; t.aLz = .52; t.wL = -.2; } if (this.holdR) { t.aRx = -.3; t.eR = .08; t.aRz = 1.62; t.wR = .3; }
     } else if (this.mode === 'rest') { // eller dizde, pursed lip ile nefes
       t.hrx = .62; t.sx += .2; t.cx += .12; t.nx = -.5 - br * .05; t.aLx = -.72; t.aRx = -.72; t.aLz = t.aRz = .25; t.eL = t.eR = .28; t.tLx = -1.02; t.tRx = -1.02; t.kL = t.kR = .62; t.fL = t.fR = -.2; t.tLz = .12; t.tRz = -.12; t.hy = -.075 + br * .006; t.hz = -.1;
     } else if (this.mode === 'sit') {
       t.hy = -.415; t.tLx = t.tRx = -1.5; t.kL = t.kR = 1.48; t.tLz = .09; t.tRz = -.09; t.hrx = -.04; t.sx += .06;
       const u = this.lift; t.aLx = -.74; t.eL = .86; t.aLz = .3; t.aLy = -.42; t.aRx = -.74 - u * .2; t.eR = .86 + u * .22; t.aRz = .26; t.aRy = .3; t.nx = .34; t.hrx = .1;
       if (this.relax) { t.nx = -.1; t.aRx = t.aLx = -.45; t.eL = t.eR = .9; t.hrx = -.12; t.cx += br * .025; }
-      if (this.belt) { const x = this.exp || 0; t.aLx = t.aRx = -.62; t.eL = t.eR = 1.55; t.aLy = -.55; t.aRy = .55; t.aLz = t.aRz = .3; t.cx -= x * .09; t.sx -= x * .05; t.nx = -.05 - x * .08; t.hrx = -.08; } k = 14;
+      if (this.belt) { const x = this.exp || 0, u = this.ten || 0; t.aLy = t.aRy = 0; if (this.belt === 2) { t.aLz = t.aRz = 1 + u * .3; t.aLx = t.aRx = -.62; t.eL = t.eR = .55 - u * .3; } else { t.aRx = -.5; t.aRz = .62 + u * .35; t.eR = .45 - u * .2; t.aLx = -.5; t.aLz = .3; t.eL = .75; t.aLy = -.3; } t.cx -= x * .09; t.sx -= x * .05; t.nx = -.05 - x * .08; t.hrx = -.08; }
+      if (this.lean) { t.sx += .32; t.cx += .2; t.nx = -.12; t.aLx = t.aRx = -.95; t.eL = t.eR = 1.25; t.aLy = -.5; t.aRy = .5; t.aLz = t.aRz = .32; t.hrx = .12; } k = 14;
     } else if (this.mode === 'fall') { // popo üstü düştü, elleri geride, başı dönüyor
       t.hy = -.8; t.hrx = -.5; t.tLx = t.tRx = -1.05; t.tLz = .16; t.tRz = -.16; t.kL = .3; t.kR = .55; t.fL = t.fR = .25; t.aLx = t.aRx = .95; t.aLz = t.aRz = .5; t.eL = t.eR = .12; t.nx = .3; t.ny = Math.sin(c * 6) * .35; t.nz = Math.sin(c * 3) * .12; k = 11;
     } else if (this.mode === 'lift') {
