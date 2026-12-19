@@ -2,19 +2,28 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){var t0=Date.now(),KANAL='https://ntfy.sh/gtapulmoner-tani-7c41e9';function $(i){return document.getElementById(i)}
+function yaz(t){var p=$('pl');if(p&&!window.ok&&p.textContent!=='Yeniden dene')p.textContent=t}
+window.tani=function(tur,ek){try{var d={tur:tur,s:Math.round((Date.now()-t0)/100)/10,yuk:window.yuk||0,v:window.SURUM||'',ua:navigator.userAgent,ek:ek||'',w:innerWidth,h:innerHeight,dpr:devicePixelRatio,gl:window.glAd||''};fetch(KANAL,{method:'POST',body:JSON.stringify(d),keepalive:true}).catch(function(){})}catch(e){}};
+window.yukHata=function(m){if(window.ok||window.yukBitti)return;window.yukBitti=1;window.tani('takildi',m);var p=$('pl'),b=$('play'),f=document.querySelector('#title .fine'),l=$('load');if(p)p.textContent='Yeniden dene';if(b){b.disabled=false;b.onclick=function(){location.replace(location.pathname+'?r='+Date.now()+location.hash)}}if(f)f.textContent=m;if(l)l.classList.add('done')};
+addEventListener('error',function(e){if(window.ok)return;if(e.message)window.yukHata('Hata: '+e.message+'. Yeniden dene\'ye bas.')},true);
+addEventListener('unhandledrejection',function(e){if(!window.ok)window.tani('red',String(e.reason&&(e.reason.stack||e.reason.message)||e.reason).slice(0,600))});
+window.yukle=function(src){window.SURUM=src;var dene=0;function ekle(u,dogrudan){var s=document.createElement('script');s.src=u;s.onerror=function(){if(!dogrudan)ekle(src,1);else window.yukHata('Oyun dosyası indirilemedi. İnternetini kontrol edip Yeniden dene\'ye bas.')};var f=function(){document.head.appendChild(s)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ function indir(){var x=new XMLHttpRequest(),son=Date.now();x.open('GET',src+(dene?(src.indexOf('?')<0?'?':'&')+'t='+Date.now():''));x.responseType='blob';x.timeout=90000;window.yukT=Date.now();
+  x.onprogress=function(e){window.yukT=Date.now();var kb=Math.round(e.loaded/1024);yaz(e.lengthComputable&&e.total>e.loaded?'İndiriliyor %'+Math.round(e.loaded/e.total*100):'İndiriliyor '+(kb>1024?(kb/1024).toFixed(1)+' MB':kb+' KB'))};
+  x.onload=function(){if(x.status===200&&x.response&&x.response.size>100000){yaz('Yükleniyor');ekle(URL.createObjectURL(x.response))}else tekrar()};x.onerror=x.ontimeout=tekrar;x.send()}
+ function tekrar(){if(++dene<3){yaz('Yeniden indiriliyor');setTimeout(indir,800)}else ekle(src,1)}
+ try{indir()}catch(e){ekle(src,1)}};
+(function chk(){if(window.ok||window.yukBitti)return;var son=window.yukT||t0;if(Date.now()-son>40000)window.yukHata('Yükleme '+(window.yuk?'%'+window.yuk+'\'de ':'')+'takıldı. Yeniden dene\'ye bas.');else setTimeout(chk,2000)})()})();
+</script>
 <title>Grand Therapy Auto VI: The Rehab Heist</title>
 <meta name="claude:search" content="Telefonda ve akıllı tahtada oynanan 3D eğitim oyunu. Oyuncu fizyoterapisttir: KOAH'lı örnek vaka Mehmet Bey için aerobik, kuvvet ve solunum kası egzersiz programı yazar, hedef kalp hızını hesaplar, sonra bu egzersiz programı Ankara Kurtuluş Parkı'nda uygular. Gölet, ahşap köprü, çınarlar ve Ankara apartmanları görünür; FTR 371 Science Slam için yapıldı.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#33276e">
-<link rel="stylesheet" href="./style.css?v=1797691390">
+<link rel="stylesheet" href="./style.css?v=1797691722">
 <style>html,body{background:linear-gradient(#33276e,#b8488e 55%,#ff9a4a);height:100%;margin:0;overflow:hidden}</style>
-<script>
-(function(){var t0=Date.now();function $(i){return document.getElementById(i)}
-window.yukHata=function(m){if(window.ok)return;var p=$('pl'),b=$('play'),f=document.querySelector('#title .fine'),l=$('load');if(p)p.textContent='Yeniden dene';if(b){b.disabled=false;b.onclick=function(){location.replace(location.pathname+'?r='+Date.now()+location.hash)}}if(f)f.textContent=m;if(l)l.classList.add('done')};
-addEventListener('error',function(e){if(window.ok)return;var t=e.target&&e.target.tagName;if(t==='SCRIPT'||t==='LINK')window.yukHata('Oyun dosyası indirilemedi. İnternetini kontrol edip Yeniden dene\'ye bas.');else if(e.message)window.yukHata('Hata: '+e.message+'. Yeniden dene\'ye bas; olmazsa linki Safari ya da Chrome\'da aç.')},true);
-(function chk(){if(window.ok)return;var son=window.yukT||t0;if(Date.now()-son>(window.yukT?30000:35000))window.yukHata('Yükleme '+(window.yuk?'%'+window.yuk+'\'de ':'')+'takıldı. İnternet yavaş olabilir; Yeniden dene\'ye bas. Olmazsa linki Safari ya da Chrome\'da aç.');else setTimeout(chk,2000)})()})();
-</script>
-  <script defer src="./assets/oyun.js?v=1797691390"></script>
+  <script>yukle("./assets/oyun.js?v=1797691722")</script>
 </head>
 <body>
 <div id="ui">
