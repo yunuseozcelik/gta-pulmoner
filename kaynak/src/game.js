@@ -236,7 +236,7 @@ const qr = n => qrCiz(n, LINK);
 export async function boot() {
   const ad = $('ad'); ad.value = tablo.ad; ad.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { ad.blur(); if (!$('play').disabled) $('play').click(); } }); $('showtab').onclick = () => { $('board').hidden = false; if (!$('board').dataset.ok) { $('board').dataset.ok = 1; tabloCiz($('board').firstElementChild.firstElementChild, { satir: 10 }); } }; $('board').querySelector('.btn').onclick = () => { $('board').hidden = true; };
   addEventListener('pointerdown', () => audio.uyan(), true); tablo.baglan();
-  const bar = $('load').firstChild, prog = async p => { bar.style.width = p + '%'; await new Promise(r => setTimeout(r, 16)); };
+  const bar = $('load').firstChild, prog = async p => { bar.style.width = p + '%'; window.yuk = p; window.yukT = Date.now(); $('pl').textContent = p < 100 ? `Yükleniyor %${p}` : 'Hazır'; await new Promise(r => setTimeout(r, 16)); };
   if (LINK) { qr($('qr')); qr($('qrfull').firstElementChild); $('qrfull').children[1].textContent = LINK; } else { $('qrbox').remove(); $('showqr').remove(); } if ($('showqr')) $('showqr').onclick = () => { $('qrfull').hidden = false; }; $('qrfull').lastElementChild.onclick = () => { $('qrfull').hidden = true; };
   $('file').innerHTML = `<div class="chart"><h3>Vaka dosyası</h3>${CHART}<button class="btn"><span>Kapat</span></button></div>`; $('file').onclick = e => { if (e.target === $('file') || e.target.closest('.btn')) $('file').hidden = true; };
   await prog(20); await Promise.all(['400 40px Pacifico', '800 40px "Barlow Condensed"', 'italic 800 40px BC', 'italic 700 40px BC', '500 16px B', '700 16px B'].map(f => document.fonts.load(f, 'Aşğıİö'))).catch(() => { });
